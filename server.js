@@ -7,7 +7,10 @@ const ROOT = path.join(__dirname, "public");
 const PORT = process.env.PORT || 3000;
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".ico": "image/x-icon" };
 
+const orderApi = require("./api/order");
+
 http.createServer((req, res) => {
+  if (req.url.split("?")[0] === "/api/order") return orderApi(req, res);
   let urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (urlPath.endsWith("/")) urlPath += "index.html";
   const file = path.normalize(path.join(ROOT, urlPath));

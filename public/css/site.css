@@ -432,3 +432,6 @@ button.btn { border: 0; font: inherit; cursor: pointer; }
   .cart-row .qty { grid-column: 2; justify-self: start; height: 40px; }
 }
 .cart-link ~ .menu-toggle { margin-left: 0; }
+.btn-wa { justify-content: center; }
+.btn-wa:disabled { opacity: .7; cursor: wait; }
+.order-done { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: #e8f9ef; color: #0b6b33; font-size: 14px; line-height: 1.5; }

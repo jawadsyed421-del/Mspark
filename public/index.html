@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mspark — Your Trusted Marine Company in Mumbai</title>
+  <meta name="description" content="Marine spare parts, fishing gear and supplies for local boats in Mumbai.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    // Decide before first paint whether to show the intro (once per session; ?intro forces it).
+    (function () {
+      var seen = false;
+      try { seen = sessionStorage.getItem("mspark-intro-seen") === "1"; } catch (e) {}
+      if (!seen || /[?&]intro\b/.test(location.search)) document.documentElement.classList.add("intro-on");
+    })();
+  </script>
+</head>
+<body data-page="home">
+  <!-- Intro: boat sailing on the waves, then opens like a curtain -->
+  <div id="intro" aria-label="Mspark" role="presentation">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+  </div>
+  <template id="intro-scene">
+    <div class="scene">
+      <div class="scene-sky"></div>
+      <div class="scene-brand">
+        <div class="scene-word">MSPARK</div>
+        <div class="scene-tag">Marine Parts &amp; Supplies · Mumbai</div>
+      </div>
+      <div class="sea sea-back">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60 Q 90 30 180 60 T 360 60 T 540 60 T 720 60 T 900 60 T 1080 60 T 1260 60 T 1440 60 V120 H0 Z"/></svg>
+      </div>
+      <div class="boat-wrap">
+        <svg class="boat" viewBox="0 0 640 300" aria-hidden="true">
+          <!-- masts -->
+          <line x1="300" y1="118" x2="300" y2="26" stroke="#9b7a45" stroke-width="6" stroke-linecap="round"/>
+          <line x1="478" y1="200" x2="478" y2="62" stroke="#9b7a45" stroke-width="6" stroke-linecap="round"/>
+          <path d="M300 40 L470 118" stroke="#c9b48a" stroke-width="2"/>
+          <!-- flags -->
+          <path class="flag" d="M300 28 Q 328 20 354 32 Q 330 40 354 56 Q 326 46 300 54 Z" fill="#f5c518"/>
+          <path class="flag flag-2" d="M478 64 Q 504 56 526 68 Q 506 76 526 90 Q 502 82 478 88 Z" fill="#e5482b"/>
+          <!-- cabin -->
+          <rect x="222" y="110" width="168" height="14" rx="3" fill="#2463b5"/>
+          <rect x="232" y="124" width="148" height="76" fill="#f4f1ea"/>
+          <rect x="246" y="136" width="26" height="22" rx="2" fill="#8fb7d8"/>
+          <rect x="282" y="136" width="26" height="22" rx="2" fill="#8fb7d8"/>
+          <rect x="318" y="136" width="26" height="22" rx="2" fill="#8fb7d8"/>
+          <rect x="232" y="182" width="148" height="10" fill="#d84b2a"/>
+          <circle cx="300" cy="96" r="9" fill="none" stroke="#f26a1b" stroke-width="6"/>
+          <!-- deck gear -->
+          <rect x="404" y="176" width="40" height="24" rx="3" fill="#2f74d0"/>
+          <circle cx="160" cy="186" r="16" fill="#1f8f8f"/>
+          <!-- hull -->
+          <path d="M70 196 L 548 196 Q 592 186 616 142 L 604 226 Q 566 262 472 266 L 150 266 Q 96 262 70 234 Z" fill="#17212b"/>
+          <path d="M70 206 L 552 206 Q 596 194 612 156" fill="none" stroke="#f5c518" stroke-width="8"/>
+          <path d="M92 250 L 472 254 Q 560 250 600 222" fill="none" stroke="#d84b2a" stroke-width="7"/>
+          <circle cx="196" cy="228" r="13" fill="none" stroke="#0a0e12" stroke-width="7"/>
+          <circle cx="320" cy="230" r="13" fill="none" stroke="#0a0e12" stroke-width="7"/>
+          <!-- name on the bow -->
+          <text x="444" y="238" fill="#f5c518" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="28" letter-spacing="2">MSPARK</text>
+        </svg>
+      </div>
+      <div class="sea sea-mid">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60 Q 90 34 180 60 T 360 60 T 540 60 T 720 60 T 900 60 T 1080 60 T 1260 60 T 1440 60 V120 H0 Z"/></svg>
+      </div>
+      <div class="sea sea-front">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60 Q 120 36 240 60 T 480 60 T 720 60 T 960 60 T 1200 60 T 1440 60 V120 H0 Z"/></svg>
+      </div>
+      <div class="scene-hint">Click anywhere to enter</div>
+    </div>
+  </template>
+
+  <div id="site-header"></div>
+
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Harbour photos">
+    <div class="hero-slides">
+      <div class="hero-slide is-active" style="background-image:url('/img/hero/hero-5.jpg');background-position:65% center" role="img" aria-label="Fishing boat with flags on open water"></div>
+      <div class="hero-slide" style="background-image:url('/img/hero/hero-4.jpg');background-position:60% center" role="img" aria-label="Fishing boats moored at the Bhaucha Dhakka jetty"></div>
+      <div class="hero-slide" style="background-image:url('/img/hero/hero-2.jpg')" role="img" aria-label="Dockside crane and fishing boats in the harbour"></div>
+      <div class="hero-slide" style="background-image:url('/img/hero/hero-3.jpg');background-position:65% center" role="img" aria-label="Fishing boats with flags along the wharf"></div>
+      <div class="hero-slide" style="background-image:url('/img/hero/hero-1.jpg')" role="img" aria-label="Women sorting fresh fish in baskets at the market"></div>
+    </div>
+    <button class="hero-arrow prev" type="button" aria-label="Previous slide">‹</button>
+    <button class="hero-arrow next" type="button" aria-label="Next slide">›</button>
+    <div class="hero-dots" role="tablist" aria-label="Choose slide"></div>
+    <div class="wrap">
+      <div class="eyebrow">Premium marine solutions</div>
+      <div class="hero-tagline" lang="gu">
+        <strong>ભાવ એવો કે કોઈ ન આપે, માલ એવો કે વર્ષો ચાલે</strong>
+        <small lang="en">A rate no one else can give, goods that last for years</small>
+      </div>
+      <h1>Your Trusted Marine Company in Mumbai</h1>
+      <p>We partner with leading boat and marine brands to bring you vessels, genuine parts and dependable supplies — sourced, delivered and serviced by people who know the water.</p>
+      <a class="btn btn-white" href="/shop.html">Explore products <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>300+</b><small>Partner brands</small></div>
+      <div class="stat"><b>24/7</b><small>Service support</small></div>
+    </div>
+  </section>
+
+  <section class="brands" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="label">Our Brands</div>
+          <h2>We have over 300+ Brands with Us</h2>
+        </div>
+        <a class="btn btn-outline" href="/shop.html">Browse the store →</a>
+      </div>
+      <div class="brand-row">
+        <div class="brand-tile"><div>CASTROL<i>LUBRICANTS</i></div></div>
+        <div class="brand-tile"><div>GULF<i>ENGINE OIL</i></div></div>
+        <div class="brand-tile"><div>SERVO<i>FLEET</i></div></div>
+        <div class="brand-tile"><div>APCOLITE<i>COATINGS</i></div></div>
+        <div class="brand-tile"><div>FIZOL<i>GREASE</i></div></div>
+        <div class="brand-tile"><div>KBS<i>TOOLS</i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="label">Our Speciality</div>
+          <h2>What Mspark Is Known For</h2>
+        </div>
+        <a class="btn btn-white" href="/shop.html?cat=specials">Shop Specials <span class="arrow">→</span></a>
+      </div>
+      <div class="usp-grid">
+        <article class="usp-card">
+          <div class="usp-art usp-art--jhinga">
+            <span class="usp-badge">Best seller</span>
+            <img src="/products/p115.jpg" alt="Jar of Mspark Jhinga powder">
+          </div>
+          <div class="body">
+            <div class="usp-kicker">USP 01</div>
+            <h3>Jhinga Powder</h3>
+            <p>Our signature product. Mspark Jhinga (prawn) powder is stocked in bulk for boat owners, fishermen and traders. Ask us for current stock, pack sizes and bulk rates.</p>
+            <ul class="svc-tags"><li>Prawn powder</li><li>Bulk orders</li><li>Mumbai stock</li></ul>
+            <div class="usp-actions">
+              <button class="btn btn-teal" type="button" data-add="jhinga-powder">Add to cart <span class="arrow">+</span></button>
+              <a class="btn btn-outline" href="/product.html?id=jhinga-powder">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="usp-card">
+          <div class="usp-art usp-art--chain">
+            <span class="usp-badge">Core range</span>
+            <img src="/products/p116.jpg" alt="Coil of galvanised steel chain">
+          </div>
+          <div class="body">
+            <div class="usp-kicker">USP 02</div>
+            <h3>Chain</h3>
+            <p>Strong steel chain for anchoring, mooring, lifting and securing gear on deck, available in a range of link sizes. Tell us the size and length you need.</p>
+            <ul class="svc-tags"><li>Anchor chain</li><li>Mooring</li><li>Multiple sizes</li></ul>
+            <div class="usp-actions">
+              <button class="btn btn-teal" type="button" data-add="steel-chain">Add to cart <span class="arrow">+</span></button>
+              <a class="btn btn-outline" href="/product.html?id=steel-chain">Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <span id="news"></span>
+  <div id="site-footer"></div>
+
+  <script src="/js/products.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/intro.js"></script>
+  <script>
+  (function () {
+    var hero = document.getElementById("hero");
+    var slides = hero.querySelectorAll(".hero-slide");
+    var dotsBox = hero.querySelector(".hero-dots");
+    var i = 0, timer = null, DELAY = 5000;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    slides.forEach(function (_, n) {
+      var d = document.createElement("button");
+      d.type = "button"; d.setAttribute("role", "tab"); d.setAttribute("aria-label", "Slide " + (n + 1));
+      d.addEventListener("click", function () { go(n); restart(); });
+      dotsBox.appendChild(d);
+    });
+    var dots = dotsBox.children;
+
+    function go(n) {
+      slides[i].classList.remove("is-active"); dots[i].classList.remove("on"); dots[i].setAttribute("aria-selected", "false");
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add("is-active"); dots[i].classList.add("on"); dots[i].setAttribute("aria-selected", "true");
+    }
+    function start() { if (!reduce && !timer) timer = setInterval(function () { go(i + 1); }, DELAY); }
+    function stop() { clearInterval(timer); timer = null; }
+    function restart() { stop(); start(); }
+
+    hero.querySelector(".prev").addEventListener("click", function () { go(i - 1); restart(); });
+    hero.querySelector(".next").addEventListener("click", function () { go(i + 1); restart(); });
+    hero.addEventListener("mouseenter", stop);
+    hero.addEventListener("mouseleave", start);
+    document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+
+    var x0 = null;
+    hero.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { go(dx < 0 ? i + 1 : i - 1); restart(); }
+    });
+
+    go(0); start();
+  })();
+  </script>
+</body>
+</html>

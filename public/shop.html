@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marine Store — Mspark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-page="shop" data-solid-header>
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / <span id="crumb">Marine Store</span></div>
+      <div class="label">Marine Store</div>
+      <h1 id="title">All Products</h1>
+      <p id="blurb">Genuine marine parts, supplies and tools, in stock in Mumbai. Pick a category to narrow it down.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="shop-bar">
+      <div class="select-wrap">
+        <select id="cat-select" aria-label="Category"></select>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Search products…" aria-label="Search products">
+      <span class="count" id="count"></span>
+    </div>
+
+    <nav class="cat-chips" id="chips" aria-label="Categories"></nav>
+    <div id="results"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/products.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/cart.js"></script>
+  <script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var state = { cat: params.get("cat") || "", q: params.get("q") || "" };
+    if (state.cat && !catBySlug(state.cat)) state.cat = "";
+
+    var sel = document.getElementById("cat-select");
+    sel.innerHTML = '<option value="">All categories (' + PRODUCTS.length + ')</option>' +
+      CATEGORIES.map(function (c) { return '<option value="' + c.slug + '">' + c.name + ' (' + productsIn(c.slug).length + ')</option>'; }).join("");
+
+    var chips = document.getElementById("chips");
+    chips.innerHTML = '<a class="chip all" data-cat="" href="/shop.html">All</a>' +
+      CATEGORIES.map(function (c) {
+        return '<a class="chip" data-cat="' + c.slug + '" href="/shop.html?cat=' + c.slug + '"><img src="' + catCover(c) + '" alt="">' + c.name + '</a>';
+      }).join("");
+
+    var q = document.getElementById("q");
+    q.value = state.q;
+
+    function matches(p) {
+      if (!state.q) return true;
+      var s = state.q.toLowerCase();
+      return (p.name + " " + p.desc + " " + catBySlug(p.cat).name).toLowerCase().indexOf(s) !== -1;
+    }
+
+    function render() {
+      sel.value = state.cat;
+      [].forEach.call(chips.children, function (a) {
+        var on = a.getAttribute("data-cat") === state.cat;
+        a.classList.toggle("active", on);
+        if (on) chips.scrollLeft = a.offsetLeft - chips.offsetLeft - 16;
+      });
+      var c = catBySlug(state.cat);
+      document.getElementById("title").textContent = c ? c.name : "All Products";
+      document.getElementById("crumb").textContent = c ? c.name : "Marine Store";
+      document.getElementById("blurb").textContent = c ? c.blurb : "Genuine marine parts, supplies and tools, in stock in Mumbai. Pick a category to narrow it down.";
+      document.title = (c ? c.name + " — " : "Marine Store — ") + "Mspark";
+
+      var cats = c ? [c] : CATEGORIES;
+      var total = 0;
+      var html = cats.map(function (cat) {
+        var items = productsIn(cat.slug).filter(matches);
+        total += items.length;
+        if (!items.length) return "";
+        var head = c ? "" : '<div class="section-head"><div><h2>' + cat.name + '</h2><p class="sub">' + cat.blurb + '</p></div>' +
+          '<a class="btn btn-outline" href="/shop.html?cat=' + cat.slug + '">See all ' + productsIn(cat.slug).length + ' →</a></div>';
+        return '<section class="cat-section">' + head + '<div class="grid">' + items.map(productCard).join("") + '</div></section>';
+      }).join("");
+      document.getElementById("results").innerHTML = html || '<p class="empty">No products match “' + state.q.replace(/</g, "&lt;") + '”.</p>';
+      document.getElementById("count").textContent = total + " product" + (total === 1 ? "" : "s");
+    }
+
+    function push() {
+      var p = new URLSearchParams();
+      if (state.cat) p.set("cat", state.cat);
+      if (state.q) p.set("q", state.q);
+      history.replaceState(null, "", "/shop.html" + (p.toString() ? "?" + p : ""));
+      render();
+    }
+
+    sel.addEventListener("change", function () { state.cat = sel.value; push(); });
+    q.addEventListener("input", function () { state.q = q.value.trim(); push(); });
+    chips.addEventListener("click", function (e) {
+      var a = e.target.closest(".chip"); if (!a) return;
+      e.preventDefault(); state.cat = a.getAttribute("data-cat"); push();
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>

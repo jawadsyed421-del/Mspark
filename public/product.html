@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product — Mspark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-page="shop" data-solid-header>
+  <div id="site-header"></div>
+  <main class="wrap" id="pd"></main>
+  <div id="site-footer"></div>
+
+  <script src="/js/products.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/cart.js"></script>
+  <script>
+  (function () {
+    var id = new URLSearchParams(location.search).get("id");
+    var p = PRODUCTS.find(function (x) { return x.id === id; });
+    var root = document.getElementById("pd");
+    if (!p) {
+      root.innerHTML = '<p class="empty">That product could not be found. <a class="learn" href="/shop.html">Back to the store →</a></p>';
+      return;
+    }
+    var c = catBySlug(p.cat);
+    document.title = p.name + " — Mspark";
+    root.innerHTML =
+      '<div class="pd">' +
+        '<div class="gallery"><div class="main"><img id="main-img" src="' + productImg(p.img[0]) + '" alt="' + p.name + '"></div>' +
+        (p.img.length > 1 ? '<div class="thumbs">' + p.img.map(function (n, i) {
+          return '<button type="button" class="' + (i ? '' : 'on') + '" data-src="' + productImg(n) + '"><img src="' + productImg(n) + '" alt="View ' + (i + 1) + '"></button>';
+        }).join("") + '</div>' : '') + '</div>' +
+        '<div class="pd-info">' +
+          '<div class="crumbs"><a href="/">Home</a> / <a href="/shop.html">Marine Store</a> / <a href="/shop.html?cat=' + c.slug + '">' + c.name + '</a></div>' +
+          '<div class="label" style="margin-top:18px">' + c.name + '</div>' +
+          '<h1>' + p.name + '</h1>' +
+          '<p class="lead">' + p.desc + '</p>' +
+          '<ul class="pd-points"><li>In stock in Mumbai</li><li>Unbeatable rates, bulk pricing on request</li><li>Delivery to jetties, boatyards and boats</li></ul>' +
+          '<div class="pd-actions">' +
+            '<div class="qty"><button type="button" data-step="-1" aria-label="Less">−</button><input id="pd-qty" type="number" min="1" max="999" value="1" aria-label="Quantity"><button type="button" data-step="1" aria-label="More">+</button></div>' +
+            '<button class="btn btn-teal" type="button" data-add="' + p.id + '" data-qty-from="#pd-qty">Add to cart <span class="arrow">+</span></button>' +
+            '<a class="btn btn-outline" href="/cart.html">View cart</a>' +
+            '<a class="btn btn-outline" href="/shop.html?cat=' + c.slug + '">More in ' + c.name + '</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var related = productsIn(p.cat).filter(function (x) { return x.id !== p.id; }).slice(0, 4);
+    if (related.length) {
+      root.insertAdjacentHTML("beforeend", '<section class="related"><h2>More from ' + c.name + '</h2><div class="grid">' + related.map(productCard).join("") + '</div></section>');
+    }
+
+    root.addEventListener("click", function (e) {
+      var st = e.target.closest("[data-step]");
+      if (st) { var q = document.getElementById("pd-qty"); q.value = Math.max(1, Math.min(999, (parseInt(q.value, 10) || 1) + +st.getAttribute("data-step"))); return; }
+      var b = e.target.closest(".thumbs button"); if (!b) return;
+      document.getElementById("main-img").src = b.getAttribute("data-src");
+      [].forEach.call(b.parentNode.children, function (x) { x.classList.toggle("on", x === b); });
+    });
+  })();
+  </script>
+</body>
+</html>
